@@ -21,6 +21,20 @@ from .sortapi import SortApi, SortSettings
 
 class TestSortApi(TestCase):
 
+    def test_sort_text_keeps_blank_lines_and_final_newline(self):
+        settings = SortSettings(False, False, None)
+        lines = SortApi().sort_text("banana\n\napple\n\ncherry\n", "alphabetically", None, False, settings)
+        self.assertEqual(lines, ["apple", "", "banana", "", "cherry", ""])
+
+    def test_sort_text_keeps_leading_and_consecutive_blanks(self):
+        settings = SortSettings(False, False, None)
+        lines = SortApi().sort_text("\na\n\n\nb", "alphabetically", None, True, settings)
+        self.assertEqual(lines, ["", "b", "", "", "a"])
+
+    def test_sort_text_only_blank_lines(self):
+        settings = SortSettings(False, False, None)
+        self.assertEqual(SortApi().sort_text("\n\n", "length", None, False, settings), ["", "", ""])
+
     def test_sort_lines_alphabetically(self):
         # given
         sort_api = SortApi()

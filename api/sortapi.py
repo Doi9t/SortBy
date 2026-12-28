@@ -227,6 +227,22 @@ class SortApi:
 
         return sorted_lines
 
+    def sort_text(self, text, sort, regex_obj, reversed, sort_settings):
+        """Keep empty lines in place, including the final one after a newline."""
+        lines = text.split("\n")
+        positions = [i for i, line in enumerate(lines) if line]
+        if not positions:
+            return lines
+
+        values = [lines[i] for i in positions]
+        ordered = self.sort_lines(values, sort, regex_obj, reversed, sort_settings)
+        if len(ordered) != len(values):
+            return []
+
+        for i, value in zip(positions, ordered):
+            lines[i] = value
+        return lines
+
     def sort_lines(self, raw_lines, sort, regex_obj, reversed, sort_settings):
         """
         :param raw_lines: The raw lines

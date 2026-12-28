@@ -37,9 +37,9 @@ class SrtbyliCommand(sublime_plugin.TextCommand):
 
         if len(selection) == 1 and selection[0].empty():  # No selection
             region = selection[0].end()
-            raw_lines = [x for x in view.substr(sublime.Region(0, view.size())).splitlines() if x != '']
+            text = view.substr(sublime.Region(0, view.size()))
 
-            sorted_lines = sort_api.sort_lines(raw_lines, sort, regex, reversed, sort_settings)
+            sorted_lines = sort_api.sort_text(text, sort, regex, reversed, sort_settings)
             self.write_to_view(sorted_lines, False, region, view, edit)
         else:
             for region in selection:
@@ -56,9 +56,9 @@ class SrtbyliCommand(sublime_plugin.TextCommand):
                     else:
                         region_to_write = region
 
-                    raw_lines = [x for x in view.substr(region_to_write).splitlines() if x != '']
+                    text = view.substr(region_to_write)
 
-                    sorted_lines = sort_api.sort_lines(raw_lines, sort, regex, reversed, sort_settings)
+                    sorted_lines = sort_api.sort_text(text, sort, regex, reversed, sort_settings)
                     self.write_to_view(sorted_lines, True, region_to_write, view, edit)
 
     def write_to_view(self, sorted_lines, have_selected_regions_of_text, region, view, edit):
